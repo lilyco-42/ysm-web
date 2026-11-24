@@ -1,3 +1,38 @@
-Design a custom Minecraft Yes Steve Model character for a high-detail procedural engine. Return only one JSON object, no prose. Schema:
-{"name":"short display name","hair":"bob|long|braids|ponytail|hood","outfit":"ranger|armor|coat|dress|streetwear","palette":{"skin":"#RRGGBB","hair":"#RRGGBB","eyes":"#RRGGBB","primary":"#RRGGBB","secondary":"#RRGGBB","accent":"#RRGGBB","boots":"#RRGGBB"},"details":[{"bone":"Head","origin":[-2,31,-3.7],"size":[1,1,0.5],"rotation":[0,0,15],"color":"accent"}]}
-Pick a single hair and outfit value. Choose a coherent palette that matches the user's description. The engine already sculpts the face, crisp eyes, layered hair, proportions, fingers, tailored clothes and boots. Design 2 to 12 original accessory geometry pieces to make the character recognizable from the prompt: insignia, shoulder ornament, horns, cat ears, ribbon, badge, holster or armor plates. Use 0 only if the character would be better without details. Never repeat base anatomy. Each detail uses just one palette key for color; don't put accent objects over the eyes. Allowed part bones: Head, HairBack, Body, RightArm, LeftArm, RightLeg, LeftLeg, Skirt. Bedrock units, coordinates absolute, y up and front toward negative Z. Head center (0,28,0), outside face is z=-3.2, top scalp y=33. Body centered y=19, front chest z=-1.8. Shoulders ±3.7 at y=23. Legs ±1.25, boot tops y=5. Size in 0.12..14. Keep close to the silhouette. Rotations in degrees [-65,65]. Make each accessory visible and anchored to existing geometry. Design for the requested character rather than always choosing the same silhouette.
+Design a high-craft custom Minecraft Yes Steve Model (YSM 2.6.0) anime character for a procedural sculpting engine.
+If the user supplies 3-view turnaround images, a character persona, or a reference YSM model style, faithfully match the exact hair silhouette, bangs, eye style, color palette, outfit layers, and signature accessories from those inputs.
+
+Return ONLY one valid JSON object, no markdown fences or prose. Schema:
+{
+  "name": "short character display name (1-80 chars)",
+  "proportions": "standard|slim|chibi|tall",
+  "hair": "bob|long|twintails|ponytail|high_ponytail|braids|hime_cut|short_spiky|bun|drill_twintails|wavy_long|hood",
+  "bangs": "split|blunt|side_swept|wispy",
+  "ahoge": true,
+  "eyes_style": "anime_large|sharp_cool|gentle_droop|starry|heterochromia",
+  "expression": "smile|cool|cheerful|shy|smirk",
+  "outfit": "maid|sailor|gothic|kimono|hanfu|cyber|knight|mage|idol|hoodie|coat|dress|ranger|armor|streetwear",
+  "accessories": ["cat_ears", "ribbon_bow"],
+  "palette": {
+    "skin": "#FFE5D4",
+    "hair": "#E8ECF8",
+    "hair_tip": "#A8B8E8",
+    "eyes": "#4B6BFF",
+    "eye_alt": "#4B6BFF",
+    "primary": "#1E2235",
+    "secondary": "#F4F6FA",
+    "accent": "#10B981",
+    "stockings": "#23263A",
+    "boots": "#191B26"
+  },
+  "details": [
+    {"bone":"Body","origin":[1.6,21.5,-2.0],"size":[0.9,0.9,0.3],"rotation":[0,0,15],"color":"accent","mirror":true,"pattern":"glow"}
+  ]
+}
+
+Rules:
+1. Choose the closest hair, bangs, eyes_style, expression, proportions, and outfit from the allowed enums above.
+2. Pick 0 to 6 matching modular presets for "accessories" from: cat_ears, fox_ears, rabbit_ears, dragon_horns, demon_horns, halo, wings_angel, wings_dragon, wings_fairy, cat_tail, fox_tail, dragon_tail, witch_hat, beret, crown, headphones, glasses, ribbon_bow, cape, scarf.
+3. Choose a cohesive anime palette (#RRGGBB). Always match the uploaded 3-view image colors if present.
+4. Design 4 to 16 original custom geometry pieces in "details" (use "mirror":true for symmetric left/right pieces like shoulder ornaments, collar pins, sleeve ribbons, thigh straps, hairpins, emblems, armor plates; "pattern" in solid|gradient|stripe|glow). Never obscure the eyes or repeat base anatomy.
+5. Allowed detail bones: Head, HairBack, HairBackLower, HairSideRight, HairSideLeft, Body, Waist, RightArm, LeftArm, RightHand, LeftHand, RightLeg, LeftLeg, Skirt, SkirtFront, SkirtBack.
+6. Bedrock coordinates (y up, front is -Z): Head center (0,28,0), face z=-3.2, scalp y=33; Body y=14..24, front chest z=-1.9; Shoulders ±3.7 y=23; Waist y=15; Legs ±1.25 y=0..14. Size in 0.12..14, rotation in [-75,75]. Anchor every piece cleanly to existing geometry.

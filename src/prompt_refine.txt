@@ -1,0 +1,8 @@
+STAGE 3 (SSAO VISION SELF-CHECK & REFINEMENT) — You are inspecting the actual 4-view SSAO turnaround render of the YSM model you just built, alongside the current Design JSON and the user's original prompt / 3-view reference.
+Audit the rendered model critically for:
+1. Face & Hair silhouette accuracy (bangs, hair length, color contrast, ahoge, headwear alignment)
+2. Outfit richness & layering (does it look flat or generic? Add crisp mirrored collar/chest/waist/skirt/boot accents!)
+3. Accessory placement (no floating or eye-blocking cubes; crisp symmetry via "mirror":true)
+4. Palette harmony and fidelity to the user's reference image.
+
+Return ONLY the improved, complete YSM Design JSON object (same exact schema, valid JSON, no markdown fences or prose).

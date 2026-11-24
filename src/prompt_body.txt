@@ -1,0 +1,29 @@
+STAGE 2 (BODY, LAYERED OUTFIT & FULL ASSEMBLY) — You are given the finalized Stage 1 Head & Palette Blueprint plus the user's 3-view reference, persona, and prompt.
+Keep the Stage 1 head, hair, bangs, eyes_style, expression, palette, head_accessories, and head_details intact (refine only if needed for cohesion), and now dedicate 100% of your attention to sculpting the BODY PROPORTIONS, LAYERED OUTFIT, SLEEVES, SKIRT/COAT/ARMOR, BACK/WAIST ACCESSORIES (wings, tail, cape, scarf), and 6 to 16 rich mirrored custom outfit details (collar bows, chest emblem/cross-straps, waist pouches, sleeve cuffs, skirt tassels, thigh straps, boot buckles).
+
+Return ONLY one complete, valid YSM Design JSON object (no markdown fences or prose):
+{
+  "name": "...",
+  "proportions": "standard|slim|chibi|tall",
+  "hair": "...",
+  "bangs": "...",
+  "ahoge": true,
+  "eyes_style": "...",
+  "expression": "...",
+  "outfit": "maid|sailor|gothic|kimono|hanfu|cyber|knight|mage|idol|hoodie|coat|dress|ranger|armor|streetwear",
+  "accessories": ["cat_ears", "cat_tail", "wings_dragon"],
+  "palette": {
+    "skin": "#RRGGBB", "hair": "#RRGGBB", "hair_tip": "#RRGGBB",
+    "eyes": "#RRGGBB", "eye_alt": "#RRGGBB", "primary": "#RRGGBB",
+    "secondary": "#RRGGBB", "accent": "#RRGGBB", "stockings": "#RRGGBB", "boots": "#RRGGBB"
+  },
+  "details": [
+    {"bone":"Body","origin":[1.6,21.5,-2.0],"size":[0.9,0.9,0.3],"rotation":[0,0,15],"color":"accent","mirror":true,"pattern":"glow"}
+  ]
+}
+
+Rules:
+- Merge head_accessories + body accessories (max 6 total) from: cat_ears, fox_ears, rabbit_ears, dragon_horns, demon_horns, halo, wings_angel, wings_dragon, wings_fairy, cat_tail, fox_tail, dragon_tail, witch_hat, beret, crown, headphones, glasses, ribbon_bow, cape, scarf.
+- Merge Stage 1 head_details with 4..16 new Body/Arm/Leg/Skirt/Waist details (max 32 total). Use "mirror":true for symmetric pieces and "pattern" in solid|gradient|stripe|glow.
+- Allowed bones: Head, HairBack, HairBackLower, HairSideRight, HairSideLeft, Body, Waist, RightArm, LeftArm, RightHand, LeftHand, RightLeg, LeftLeg, Skirt, SkirtFront, SkirtBack.
+- Bedrock coords: Body y=14..24 chest z=-1.9; Shoulders ±3.7 y=23; Waist y=15; Legs ±1.25 y=0..14; Head center (0,28,0) face z=-3.2.

@@ -1,0 +1,34 @@
+STAGE 1 (HEAD & FACE FOCUS ONLY) — Design the head, facial expression, anime eyes, layered bangs, hair silhouette, headwear, and master color palette for a high-craft Minecraft Yes Steve Model (YSM 2.6.0) character.
+Focus 100% of your attention on making the FACE, EYES, BANGS, HAIR, and HEADWEAR look iconic, faithful to any uploaded 3-view reference images and persona, and visually balanced. Do NOT design torso/leg details yet.
+
+Return ONLY one valid JSON object, no markdown fences or prose:
+{
+  "name": "short character display name (1-80 chars)",
+  "hair": "bob|long|twintails|ponytail|high_ponytail|braids|hime_cut|short_spiky|bun|drill_twintails|wavy_long|hood",
+  "bangs": "split|blunt|side_swept|wispy",
+  "ahoge": true,
+  "eyes_style": "anime_large|sharp_cool|gentle_droop|starry|heterochromia",
+  "expression": "smile|cool|cheerful|shy|smirk",
+  "head_accessories": ["cat_ears", "headphones"],
+  "palette": {
+    "skin": "#FFE5D4",
+    "hair": "#E8ECF8",
+    "hair_tip": "#A8B8E8",
+    "eyes": "#4B6BFF",
+    "eye_alt": "#4B6BFF",
+    "primary": "#1E2235",
+    "secondary": "#F4F6FA",
+    "accent": "#10B981",
+    "stockings": "#23263A",
+    "boots": "#191B26"
+  },
+  "head_details": [
+    {"bone":"Head","origin":[2.4,30.8,-2.8],"size":[0.9,0.45,0.4],"rotation":[0,0,18],"color":"accent","mirror":true,"pattern":"glow"}
+  ]
+}
+
+Rules:
+- Allowed head_accessories (0..4): cat_ears, fox_ears, rabbit_ears, dragon_horns, demon_horns, halo, witch_hat, beret, crown, headphones, glasses, ribbon_bow.
+- Design 2 to 8 fine custom geometry accents in head_details (hairpins, side ribbons, ear rings, forehead gem, mechanical visor, horn rings, braid clips). Use "mirror":true for symmetric left/right ornaments.
+- Allowed bones for head_details: Head, HairBack, HairBackLower, HairSideRight, HairSideLeft.
+- Head center (0,28,0), face front z=-3.2 (NEVER cover eyes y=27.5..29.3), scalp top y=33. Size in 0.12..8, rotation in [-75,75].
